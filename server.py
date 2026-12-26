@@ -46,8 +46,8 @@ def _watermusic_env(name: str, default: str = "") -> str:
     return os.environ.get(f"WATERMUSIC_{name}", os.environ.get(f"WATERWEB_{name}", default))
 
 
-HOST = _watermusic_env("HOST", "127.0.0.1")
-PORT = int(_watermusic_env("PORT", "8080"))
+HOST = os.environ.get("RENDER_HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "10000"))
 PUBLIC_URL = _watermusic_env("PUBLIC_URL", f"http://localhost:{PORT}").rstrip("/")
 _public_url = urllib.parse.urlsplit(PUBLIC_URL)
 PUBLIC_ORIGIN = f"{_public_url.scheme}://{_public_url.netloc}"
